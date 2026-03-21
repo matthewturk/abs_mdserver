@@ -10,6 +10,7 @@ class MetadataLoader:
         self.images_dir = images_dir
         self.all_records = []
         self.image_index = {} # normalized_key -> filename
+        self.filename_to_record = {} # query_filename -> record
         self.missing_file = os.path.join(metadata_dir, 'missing_metadata.json')
 
     def load_json(self, path):
@@ -64,3 +65,23 @@ class MetadataLoader:
                 r['_source'] = source_name
                 self.all_records.append(r)
         print(f"Loaded {len(self.all_records)} records from {self.metadata_dir}")
+
+    def load_file_list(self, file_list_path, matcher):
+        if not os.path.exists(file_list_path):
+            return
+        
+        count = 0
+        try:
+            with open(file_list_path, 'r', encoding='utf-8') as f:
+                for line in f:
+                    filename = line.strip()
+                    if not filename: continue
+                    # Only pre-match if we haven't already
+                    if filename not in self.filename_to_record:
+                        best = matcher.find_matches(filename, fallback_only=True)
+                        if best:
+                            self.filename_to_record[filename] = best[0]
+                            count += 1
+        except Exception as e:
+            print(f"Error loading file list {file_list_path}: {e}")
+        print(f"Pre-matched {count} files from {file_list_path}")

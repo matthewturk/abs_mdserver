@@ -5,7 +5,12 @@ class MetadataMatcher:
     def __init__(self, loader):
         self.loader = loader
 
-    def find_matches(self, query):
+    def find_matches(self, query, fallback_only=False):
+        # 1. Check pre-matched filename map first (unless we are doing a fallback search)
+        if not fallback_only and query in self.loader.filename_to_record:
+            return [self.loader.filename_to_record[query]]
+
+        # 2. Proceed with scoring logic
         query_norm = normalize(query)
         results = []
         

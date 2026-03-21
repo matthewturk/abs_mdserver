@@ -6,7 +6,8 @@ A flexible, extensible metadata provider for Audiobookshelf that matches PDF fil
 
 - **Generic Format Support**: Loads any `.json` or `.csv` files in the specified directory.
 - **Smart Matching**: Uses normalized titles, module numbers, and product codes (like GMG numbers) for high-accuracy identification.
-- **Configurable Paths**: Easily specify where your metadata files and images are located via CLI arguments.
+- **Filename Pre-matching**: Supports a `files.txt` list of known PDF filenames to ensure 100% accuracy for your existing library.
+- **Configurable Paths**: Easily specify where your metadata files, images, and file lists are located via CLI arguments.
 - **Missing Metadata Tracking**: Optionally generate template records for any books that couldn't be automatically matched.
 
 ## Installation
@@ -20,17 +21,18 @@ A flexible, extensible metadata provider for Audiobookshelf that matches PDF fil
 ## Usage
 
 ### Basic Execution
-Start the server with the default settings (current directory for metadata, `images/` for covers):
+Start the server with the default settings (current directory for metadata, `images/` for covers, `files.txt` for pre-matching):
 ```bash
 python3 -m src.metadata_provider.main
 ```
 
-### Custom Directories
+### Custom Directories and File Lists
 Specify where your files are located:
 ```bash
 python3 -m src.metadata_provider.main \
     --metadata-dir /path/to/my/json_files \
     --images-dir /path/to/my/covers \
+    --file-list /path/to/my/files.txt \
     --port 5000
 ```
 
